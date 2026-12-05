@@ -576,6 +576,10 @@ details.more[open] summary{color:#56695c}
 .ip-home{width:120px;height:5px;border-radius:3px;background:#000;margin:6px auto 8px}
 @media (max-width:960px){.iphone{justify-self:center;width:min(320px,86vw)}}
 @media (prefers-reduced-motion:reduce){.msg,.ip-deliv{opacity:1;transform:none}.msg.typing{display:none}}
+
+.fly-logo{position:fixed;z-index:260;transform-origin:0 0;transition:transform .95s cubic-bezier(.65,0,.25,1),filter .95s;filter:drop-shadow(0 0 40px rgba(79,224,42,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.6));pointer-events:none}
+.hero .emblem.flown{animation:none!important;opacity:0;transition:none}
+.hero .emblem.flown.landed{opacity:1}
 /* ===== TRANSITIONS ===== */
 .intro{position:fixed;inset:0;z-index:200;background:var(--lime);display:grid;place-items:center;transition:clip-path .85s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
 .intro.out{clip-path:inset(0 0 100% 0)}
@@ -1087,7 +1091,17 @@ document.querySelectorAll('h2.display,.hsplit,.phone-copy h3').forEach(h=>{split
 document.querySelectorAll('.clip').forEach(el=>io.observe(el));
 // intro
 const intro=document.getElementById('intro');
-let wentGo=false;function go(){if(wentGo)return;wentGo=true;intro.classList.add('out');setTimeout(()=>{hero.classList.add('go');onScroll()},180);setTimeout(()=>intro.remove(),1000)}
+let wentGo=false;function flyLogo(){
+  const e=document.getElementById('emblem'),ie=intro.querySelector('.emb');
+  if(PHONE_UI()||!e||!ie||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const a=ie.getBoundingClientRect(),b=e.getBoundingClientRect();if(!b.width)return;
+  e.classList.add('flown');
+  const c=ie.cloneNode();c.className='fly-logo';Object.assign(c.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+  document.body.appendChild(c);ie.style.visibility='hidden';c.getBoundingClientRect();
+  c.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`;
+  setTimeout(()=>{e.classList.add('landed');c.remove()},1000);
+}
+function go(){if(wentGo)return;wentGo=true;flyLogo();intro.classList.add('out');setTimeout(()=>{hero.classList.add('go');onScroll()},180);setTimeout(()=>intro.remove(),1000)}
 if(sessionStorage.mokuSeen){intro.remove();hero.classList.add('go');onScroll()}else{sessionStorage.mokuSeen=1;const ready=()=>setTimeout(go,450);document.readyState==='complete'?ready():addEventListener('load',ready);setTimeout(()=>{if(document.body.contains(intro))go()},1800)}
 // lime wipe on nav anchor clicks
 const wipe=document.getElementById('wipe');
