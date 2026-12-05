@@ -95,10 +95,11 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100
 
 /* MARQUEE */
 .marquee{background:var(--lime);color:var(--ink);overflow:hidden;padding:18px 0;transform:rotate(-1.6deg);margin:-10px -2vw 0;position:relative;z-index:5;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
-.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:mq 42s linear infinite;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
+@media (max-width:700px){.marquee-track{animation-duration:30s}}
 .marquee span{font-family:var(--disp);font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(1.09rem,2.04vw,1.63rem);text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap}
 .marquee span::after{content:"✦";font-size:.7em}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 section{position:relative}
 .sec{padding:clamp(90px,12vw,160px) 0}
