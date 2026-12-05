@@ -447,6 +447,60 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
 .leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:34px!important;font-size:18px!important}
 .leaflet-bottom.leaflet-left .leaflet-control-attribution{margin:0 0 6px 10px;border-radius:6px}
 @media (max-width:600px){.mpin span{font-size:11px;padding:3px 7px}.map{height:420px}}
+
+/* ===== MOBILE CLEANUP ===== */
+.swipe-hint{display:none}
+@media (max-width:700px){
+ .emblem{display:none}
+ .logo-img{width:46px;height:46px}
+ .nav{padding:12px 0}
+ .hero-stick{padding:92px 0 190px}
+ .hero h1{font-size:clamp(2.7rem,14vw,3.5rem)}
+ .badge-row{flex-wrap:nowrap;gap:14px;font-size:.78rem;margin-top:20px;white-space:nowrap}
+ .badge-row i{width:6px;height:6px}
+ .truck{width:min(330px,84vw);bottom:22px}
+ .road{height:110px}
+ .marquee{padding:12px 0}
+ /* services: swipeable row */
+ .svc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -4vw;padding:6px 4vw 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .svc-grid::-webkit-scrollbar{display:none}
+ .svc-grid .card{flex:0 0 82%;scroll-snap-align:center;transform:none!important;opacity:1!important}
+ .svc-grid .card p{font-size:.92rem}
+ .card h3{font-size:1.25rem}
+ .cimg{height:150px}
+ .swipe-hint{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--mute);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+ .swipe-hint i{display:block;width:26px;height:2px;background:var(--lime);animation:hint 1.4s ease-in-out infinite}
+ @keyframes hint{0%,100%{transform:translateX(-4px)}50%{transform:translateX(6px)}}
+ .svc-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+ .svc-dots b{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s}
+ .svc-dots b.on{background:var(--lime);width:20px;border-radius:4px}
+ /* steps */
+ .step-row{gap:6px}
+ .step{display:grid;grid-template-columns:64px 1fr;column-gap:14px;padding-top:18px}
+ .step .big{font-size:2.6rem;margin:0;grid-row:span 2;flex-direction:column;align-items:flex-start;gap:2px}
+ .step .big small{font-size:.62rem;padding:0}
+ .step h3{font-size:1.15rem;margin-bottom:4px}
+ .step p{font-size:.95rem}
+ .phone-mock{margin-top:44px;gap:28px}
+ .chat{padding:18px;border-radius:26px}
+ /* why */
+ .why-item{grid-template-columns:36px 1fr;padding:20px 0}
+ .w-n{font-size:1.1rem}
+ /* offer */
+ .offer-card{gap:26px}
+ .ticket{max-width:230px;padding:22px 18px;transform:rotate(3deg)}
+ .ticket .pct{font-size:3.6rem}
+ .ticket .slots i{width:16px;height:16px}
+ /* quote */
+ .quote-bg{display:none}
+ .q-side p{font-size:.98rem;margin-bottom:16px}
+ .q-wrap{gap:30px}
+ .area-grid{gap:28px}
+ .dog-sticker{top:-34px}
+ /* faq + footer */
+ .foot-big{margin-bottom:30px}
+ footer{padding-top:60px}
+}
 /* ===== TRANSITIONS ===== */
 .intro{position:fixed;inset:0;z-index:200;background:var(--lime);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
 .intro.out{clip-path:inset(0 0 100% 0)}
@@ -566,6 +620,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
       <div class="card c-e rv d1"><span class="num">05</span><div class="cimg"><img src="img/photos/moveout.webp" alt="Packing boxes during a move" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></div><h3>Move-outs & estates</h3><p>Whole-home cleanouts for moves, rentals, estates and properties getting ready to list.</p></div>
       <div class="card c-f rv d2"><span class="num">06</span><div class="cimg"><img src="img/photos/realtor.webp" alt="A Pacific Northwest home" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Realtors & property managers</h3><p>Tenant leftovers, listing prep, turnovers. Save our number for your next one and we'll keep the job moving on your timeline.</p></div>
     </div>
+    <div class="svc-dots" id="svcdots" aria-hidden="true"></div><div class="swipe-hint" aria-hidden="true">Swipe <i></i></div>
   </div>
 </section>
 
@@ -814,6 +869,12 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
     b.addEventListener('mouseleave',()=>{b.style.transform=''});
   });
 }
+
+// mobile services carousel dots
+(()=>{const g=document.querySelector('.svc-grid'),d=document.getElementById('svcdots');if(!g||!d)return;const cs=[...g.children];
+ d.innerHTML=cs.map(()=>'<b></b>').join('');const dots=[...d.children];
+ const upd=()=>{const c=g.scrollLeft+g.clientWidth/2;let best=0,bd=1e9;cs.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i}});dots.forEach((x,i)=>x.classList.toggle('on',i===best))};
+ g.addEventListener('scroll',upd,{passive:true});upd();})();
 // ===== phone number everywhere =====
 const TEL='+1'+PHONE, PRETTY=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+TEL);
