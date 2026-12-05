@@ -309,7 +309,7 @@ footer{background:var(--ink);padding:90px 0 130px;overflow:hidden}
 .map{aspect-ratio:auto;height:min(560px,70vh)}
 #lmap{position:absolute;inset:0;background:#0a0f0b}
 #lmap img,#lmap svg{max-width:none}
-.leaflet-tile-pane{filter:saturate(.6) brightness(.95) hue-rotate(60deg)}
+.leaflet-tile-pane{filter:brightness(1.25) contrast(1.15) saturate(.7)}
 .leaflet-container{font-family:Inter,sans-serif;background:#0a0f0b}
 .leaflet-control-attribution{background:rgba(0,0,0,.6)!important;color:#7d8a80!important;font-size:10px}
 .leaflet-control-attribution a{color:#9aa89c!important}
@@ -433,6 +433,20 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
 @media (max-width:960px){.quote-bg{width:100%;height:60%;-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent);mask-image:linear-gradient(180deg,#000 20%,transparent)}}
 @media (max-width:600px){.cimg{margin:-24px -24px 20px;height:170px}.dog-sticker{width:78px;height:78px;right:-6px;top:-40px}.dog-sticker .bubble{right:86px;font-size:.78rem;padding:8px 11px}}
 @media (prefers-reduced-motion:reduce){.hero-photo img,.dog-sticker.in{animation:none}}
+
+/* map polish */
+.svc-area{filter:drop-shadow(0 0 8px rgba(79,224,42,.7));stroke-linejoin:round}
+.mpin.side-l span{left:auto;right:24px}
+.mpin.side-b span{left:50%;top:auto;bottom:-24px;transform:translate(-50%,50%) skew(-8deg)}
+.mpin.side-t span{left:50%;top:-20px;transform:translate(-50%,-50%) skew(-8deg)}
+.mpin{animation:pinDrop .6s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
+@keyframes pinDrop{from{transform:translateY(-26px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.leaflet-marker-icon:hover{z-index:1000!important}
+.map-tag{top:14px;left:14px}
+.leaflet-bottom.leaflet-right .leaflet-control-zoom{margin:0 14px 14px 0;border:0;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.leaflet-control-zoom a{width:34px!important;height:34px!important;line-height:34px!important;font-size:18px!important}
+.leaflet-bottom.leaflet-left .leaflet-control-attribution{margin:0 0 6px 10px;border-radius:6px}
+@media (max-width:600px){.mpin span{font-size:11px;padding:3px 7px}.map{height:420px}}
 /* ===== TRANSITIONS ===== */
 .intro{position:fixed;inset:0;z-index:200;background:var(--lime);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
 .intro.out{clip-path:inset(0 0 100% 0)}
@@ -805,29 +819,40 @@ const TEL='+1'+PHONE, PRETTY=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+TEL);
 document.querySelectorAll('a[href^="sms:"]').forEach(a=>a.href=a.getAttribute('href').replace(/sms:\+?\d+/,'sms:'+TEL));
 // ===== real service-area map =====
-const CITIES={"Tigard":[45.4312,-122.7715],"Tualatin":[45.3840,-122.7637],"Sherwood":[45.3565,-122.8401],"Lake Oswego":[45.4207,-122.6706],"West Linn":[45.3657,-122.6123],"Wilsonville":[45.2998,-122.7737],"Oregon City":[45.3573,-122.6068],"Happy Valley":[45.4468,-122.5304]};
+const CITIES={"Tigard":[45.4312,-122.7715],"Tualatin":[45.3840,-122.7637],"Sherwood":[45.3565,-122.8401],"Lake Oswego":[45.4207,-122.6706],"West Linn":[45.3600,-122.6450],"Wilsonville":[45.2998,-122.7737],"Oregon City":[45.3400,-122.5900],"Happy Valley":[45.4468,-122.5304]};
 const mk={};let map;
 function initMap(){
   if(map||!window.L)return;
-  map=L.map('lmap',{attributionControl:false,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([45.38,-122.70],11);
+  const small=innerWidth<700;
+  map=L.map('lmap',{attributionControl:false,zoomControl:false,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.25,zoomDelta:.5}).setView([45.38,-122.68],11);
+  L.control.zoom({position:'bottomright'}).addTo(map);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles &copy; Esri'}).addTo(map);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.55}).addTo(map);
-  Object.values(CITIES).forEach(c=>L.circle(c,{radius:4200,stroke:false,fillColor:'#4fe02a',fillOpacity:.09,interactive:false}).addTo(map));
-  const hull=["Tigard","Lake Oswego","Happy Valley","Oregon City","West Linn","Wilsonville","Sherwood"].map(n=>CITIES[n]);
-  L.polygon(hull,{color:'#4fe02a',weight:2,dashArray:'6 8',fillColor:'#4fe02a',fillOpacity:.06,interactive:false}).addTo(map);
-  Object.entries(CITIES).forEach(([n,c])=>{
-    const icon=L.divIcon({className:'',html:`<div class="mpin"><i></i><b></b><span>${n}</span></div>`,iconSize:[18,18],iconAnchor:[9,9]});
-    mk[n]=L.marker(c,{icon}).addTo(map).bindPopup(`<b>${n}</b>Yep, we haul here.<br><a href="#quote" data-city="${n}">Get a ${n} quote →</a>`);
-    mk[n].on('mouseover',()=>hot(n));
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.7}).addTo(map);
+  // one smooth service-area outline: convex hull of a ~4.5 km ring around every city
+  const pts=[];Object.values(CITIES).forEach(([la,lo])=>{for(let k=0;k<24;k++){const a=k/24*2*Math.PI;pts.push([la+Math.sin(a)*.042,lo+Math.cos(a)*.06])}});
+  pts.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const cr=(o,a,b)=>(a[1]-o[1])*(b[0]-o[0])-(a[0]-o[0])*(b[1]-o[1]);
+  const lo=[],up=[];for(const q of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(const q of pts.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  const hull=lo.slice(0,-1).concat(up.slice(0,-1));
+  const area=L.polygon(hull,{className:'svc-area',color:'#4fe02a',weight:2.5,fillColor:'#4fe02a',fillOpacity:.12,interactive:false}).addTo(map);
+  // label side per city so nothing overlaps
+  const SIDE={"Tigard":"l","Tualatin":"r","Sherwood":"l","Lake Oswego":"r","West Linn":"l","Wilsonville":"r","Oregon City":"r","Happy Valley":"l"};
+  if(small)Object.assign(SIDE,{"Sherwood":"r","West Linn":"b","Happy Valley":"l","Lake Oswego":"r"});
+  Object.entries(CITIES).forEach(([n,c],i)=>{
+    const icon=L.divIcon({className:'',html:`<div class="mpin side-${SIDE[n]}" style="--d:${i*.12}s"><i></i><b></b><span>${n}</span></div>`,iconSize:[18,18],iconAnchor:[9,9]});
+    mk[n]=L.marker(c,{icon,riseOnHover:true}).addTo(map).bindPopup(`<b>${n}</b>Yep, we haul here.<br><a href="#quote" data-city="${n}">Get a ${n} quote →</a>`);
+    mk[n].on('mouseover',()=>hot(n));mk[n].on('click',()=>hot(n));
   });
-  map.fitBounds(L.latLngBounds(Object.values(CITIES)).pad(.22));L.control.attribution({prefix:false}).addAttribution('Tiles &copy; Esri').addTo(map);
+  map.fitBounds(area.getBounds(),{padding:small?[6,6]:[26,26]});
+  L.control.attribution({prefix:false,position:'bottomleft'}).addAttribution('Tiles &copy; Esri').addTo(map);
+  addEventListener('resize',()=>map.fitBounds(area.getBounds(),{padding:[20,20]}));
 }
 function hot(n){document.querySelectorAll('.mpin').forEach(e=>e.classList.remove('hot'));
   const el=mk[n]&&mk[n].getElement();if(el)el.querySelector('.mpin').classList.add('hot');
   document.querySelectorAll('#cities .city').forEach(b=>b.classList.toggle('on',b.dataset.c===n))}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){initMap();o.disconnect()}},{rootMargin:'300px'}).observe(document.getElementById('lmap'));
 document.getElementById('cities').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b||!map)return;const n=b.dataset.c;
-  map.flyTo(CITIES[n],13,{duration:1.1});setTimeout(()=>mk[n].openPopup(),1150);hot(n)});
+  map.flyTo(CITIES[n],12.5,{duration:1.1});setTimeout(()=>mk[n].openPopup(),1150);hot(n)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-city]');if(!a)return;document.getElementById('qc').value=a.dataset.city;build()});
 // ===== quote form -> business email (FormSubmit), SMS fallback =====
 const qf=document.getElementById('qform'),qerr=document.getElementById('qerr');
