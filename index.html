@@ -12,6 +12,8 @@
 <meta property="og:image" content="https://mokujunk.com/img/og.jpg">
 <meta property="og:description" content="Local junk removal across the South Metro. Free quotes by text: 971-201-7699.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preload" as="image" href="img/photos/hood-hero.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="img/photos/hood-hero-m.webp" media="(max-width:700px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,900;1,112,900;1,125,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -388,6 +390,49 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
 .soc svg{width:18px;height:18px}
 .soc:hover{background:var(--lime);color:#000;border-color:var(--lime);transform:translateY(-3px)}
 .soc[hidden]{display:none}
+
+/* ===== REAL PHOTOS + LIFE ===== */
+.hero-photo{position:absolute;inset:-6% 0 0 0;z-index:0;overflow:hidden;will-change:transform}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:kenburns 24s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.35) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 22%,transparent 55%,rgba(5,8,6,.9) 86%,#050806 100%),
+  linear-gradient(180deg,rgba(79,224,42,.10),rgba(31,122,18,.18));mix-blend-mode:normal}
+.hero-stick{background:#050806!important}
+.hero-copy,.hero-meter,.hero-mid,.road,.truck,.scroll-cue{z-index:3}
+.hero-mid{z-index:2}
+.road{background:linear-gradient(180deg,transparent,rgba(0,0,0,.65) 35%,#050806)}
+.cimg{margin:-30px -30px 22px;height:190px;overflow:hidden;border-radius:var(--r) var(--r) 0 0;position:relative}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(12,19,13,.85));pointer-events:none}
+.card.feature .cimg::after{background:linear-gradient(180deg,transparent 45%,rgba(79,224,42,.9))}
+.cimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.85) contrast(1.05)}
+.card:hover .cimg img{transform:scale(1.14);filter:saturate(1.1) contrast(1.05)}
+.card .ic{margin-bottom:18px;margin-top:-52px;position:relative;z-index:2;background:#0c130d;border:1px solid rgba(79,224,42,.35)}
+.card.feature .ic{background:var(--lime);border-color:#000}
+.card .num{z-index:2;color:rgba(255,255,255,.75);text-shadow:0 2px 8px #000}
+.card{transform-style:preserve-3d;will-change:transform}
+.chat .av{overflow:hidden;background:#000;padding:0}
+.chat .av img{width:100%;height:100%;object-fit:cover}
+.offer-card{overflow:hidden;isolation:isolate}
+.offer-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.55;transform:scale(1.08);transition:transform 6s ease}
+.offer-card.in .offer-bg{transform:scale(1)}
+.offer-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(5,8,6,.95) 0%,rgba(5,8,6,.75) 45%,rgba(5,8,6,.2) 100%)}
+.quote{overflow:hidden}
+.quote-bg{position:absolute;left:0;top:0;width:55%;height:100%;object-fit:cover;opacity:.22;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent);pointer-events:none}
+.quote .wrap{position:relative;z-index:1}
+.form-wrap{position:relative}
+.dog-sticker{position:absolute;z-index:5;right:-18px;top:-54px;width:104px;height:104px;border-radius:50%;border:4px solid var(--lime);box-shadow:0 0 0 4px #000,0 16px 30px -8px rgba(0,0,0,.6);background:#000;transform:scale(0) rotate(-30deg);transition:transform .8s cubic-bezier(.3,1.6,.5,1) .5s}
+.dog-sticker img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dog-sticker.in{transform:scale(1) rotate(8deg);animation:bob 3.2s ease-in-out 1.4s infinite}
+@keyframes bob{0%,100%{transform:scale(1) rotate(8deg) translateY(0)}50%{transform:scale(1) rotate(2deg) translateY(-8px)}}
+.dog-sticker .bubble{position:absolute;right:112px;top:12px;white-space:nowrap;background:#fff;color:#000;font-weight:800;font-size:.85rem;line-height:1.2;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transform:translateX(10px) scale(.9);transition:all .5s var(--ease) 1.3s;transform-origin:right center}
+.dog-sticker.in .bubble{opacity:1;transform:none}
+.dog-sticker:hover{animation-play-state:paused;transform:scale(1.08) rotate(-6deg)}
+.btn{will-change:transform}
+@media (max-width:960px){.quote-bg{width:100%;height:60%;-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent);mask-image:linear-gradient(180deg,#000 20%,transparent)}}
+@media (max-width:600px){.cimg{margin:-24px -24px 20px;height:170px}.dog-sticker{width:78px;height:78px;right:-6px;top:-40px}.dog-sticker .bubble{right:86px;font-size:.78rem;padding:8px 11px}}
+@media (prefers-reduced-motion:reduce){.hero-photo img,.dog-sticker.in{animation:none}}
 /* ===== TRANSITIONS ===== */
 .intro{position:fixed;inset:0;z-index:200;background:var(--lime);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
 .intro.out{clip-path:inset(0 0 100% 0)}
@@ -458,13 +503,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
     </div>
     <div class="hero-mid" id="hmid">We load it.<br><em>You relax.</em></div>
     <div class="hero-meter"><div class="num" id="meter">0%</div><div class="lab">Trailer loaded</div></div>
-    <svg class="mtn" id="mtn" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe3f3"/></linearGradient>
-      <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a63"/><stop offset="1" stop-color="#0b1712"/></linearGradient></defs>
-      <path class="m-far" d="M0 300 L180 230 L320 260 L520 190 L700 250 L860 120 L930 70 L1000 120 L1120 200 L1260 170 L1440 240 V360 H0Z" fill="url(#mt)" opacity=".9"/>
-      <path class="m-far" d="M860 120 L930 70 L1000 120 L975 128 L955 112 L935 132 L912 114 L890 130Z" fill="url(#snow)"/>
-      <path class="m-near" fill="#07110a" d="M0 360 V300 l20-50 10 20 12-48 14 40 10-22 16 60 14-34 12 26 16-64 18 52 10-20 14 40 14-58 16 46 12-22 12 30 18-70 16 54 10-24 14 44 14-40 12 28 16-62 18 56 12-26 12 34 16-50 14 40 10-18 14 30 18-66 16 52 12-24 14 40 12-30 12 22 18-60 16 50 10-22 14 36 14-48 14 40 12-26 16 50 18-70 16 56 10-22 14 38 14-44 12 30 16-58 16 48 12-26 14 42 18-66 16 54 10-20 14 32 14-46 14 40 12-24 16 46 18-64 14 50 12-28 14 38 14-52 16 44 10-20 14 30 18-62 16 52 12-26 14 40 12-34 12 26 18-60 16 48 10-22 14 34 14-50 14 42 V360Z"/>
-    </svg>
+    <div class="hero-photo" id="mtn" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/photos/hood-hero-m.webp"><img src="img/photos/hood-hero.webp" alt="" fetchpriority="high"></picture></div>
     <div class="road"></div>
     <svg class="truck" id="truck" viewBox="0 0 600 250" aria-hidden="true">
       <g class="load off" data-at=".12"><rect x="30" y="58" width="78" height="52" rx="6" fill="#b98b57"/><path d="M30 76h78" stroke="#8d6638" stroke-width="3"/></g>
@@ -506,12 +545,12 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
       <p class="rv d2">One call covers almost anything non-hazardous. Just point, and our crew does the lifting, loading and sweep-up.</p>
     </div>
     <div class="svc-grid">
-      <div class="card c-a feature rv"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/><path d="M2 14h20v4H2z"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg></div><h3>Furniture removal</h3><p>Couches, sectionals, mattresses, dressers, recliners. We carry it out so you don't throw out your back.</p></div>
-      <div class="card c-b rv d1"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg></div><h3>Garage cleanouts</h3><p>Years of "I'll deal with it later," gone in an afternoon. Get your parking spot back.</p></div>
-      <div class="card c-c rv d2"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14"/><path d="M9 5.5h1"/></svg></div><h3>Appliances</h3><p>Fridges, washers, dryers, water heaters.</p></div>
-      <div class="card c-d rv"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div><h3>Yard debris</h3><p>Branches, brush, old fencing, dirt and bags of leaves.</p></div>
-      <div class="card c-e rv d1"><span class="num">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></div><h3>Move-outs & estates</h3><p>Whole-home cleanouts for moves, rentals, estates and properties getting ready to list.</p></div>
-      <div class="card c-f rv d2"><span class="num">06</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Realtors & property managers</h3><p>Tenant leftovers, listing prep, turnovers. Save our number for your next one and we'll keep the job moving on your timeline.</p></div>
+      <div class="card c-a feature rv"><span class="num">01</span><div class="cimg"><img src="img/photos/furniture.webp" alt="An old green sofa" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6"/><path d="M2 14h20v4H2z"/><path d="M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg></div><h3>Furniture removal</h3><p>Couches, sectionals, mattresses, dressers, recliners. We carry it out so you don't throw out your back.</p></div>
+      <div class="card c-b rv d1"><span class="num">02</span><div class="cimg"><img src="img/photos/garage.webp" alt="A packed, cluttered garage" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg></div><h3>Garage cleanouts</h3><p>Years of "I'll deal with it later," gone in an afternoon. Get your parking spot back.</p></div>
+      <div class="card c-c rv d2"><span class="num">03</span><div class="cimg"><img src="img/photos/appliance.webp" alt="An old refrigerator" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14"/><path d="M9 5.5h1"/></svg></div><h3>Appliances</h3><p>Fridges, washers, dryers, water heaters.</p></div>
+      <div class="card c-d rv"><span class="num">04</span><div class="cimg"><img src="img/photos/yard.webp" alt="A pile of cut branches" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div><h3>Yard debris</h3><p>Branches, brush, old fencing, dirt and bags of leaves.</p></div>
+      <div class="card c-e rv d1"><span class="num">05</span><div class="cimg"><img src="img/photos/moveout.webp" alt="Packing boxes during a move" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></div><h3>Move-outs & estates</h3><p>Whole-home cleanouts for moves, rentals, estates and properties getting ready to list.</p></div>
+      <div class="card c-f rv d2"><span class="num">06</span><div class="cimg"><img src="img/photos/realtor.webp" alt="A Pacific Northwest home" loading="lazy" decoding="async"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>Realtors & property managers</h3><p>Tenant leftovers, listing prep, turnovers. Save our number for your next one and we'll keep the job moving on your timeline.</p></div>
     </div>
   </div>
 </section>
@@ -536,7 +575,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
         <a class="btn btn-lime" href="sms:+19712017699&body=Hi%20Moku!%20I'd%20like%20a%20quote.%20Here's%20a%20photo%3A">Start a text quote →</a>
       </div>
       <div class="chat rv d1 clip" id="chat">
-        <div class="top"><div class="av">M</div><div><b>Moku Junk Removal</b><span>971-201-7699</span></div></div>
+        <div class="top"><div class="av"><img src="img/photos/moku-dog.webp" alt="Moku"></div><div><b>Moku Junk Removal</b><span>971-201-7699</span></div></div>
         <div class="bub me photo"><div></div></div>
         <div class="bub me">Hey! How much to get rid of this? I'm in Tualatin</div>
         <div class="bub them">Hey! Thanks for the pic. We can take all of that 👍 Here's your price… When works for you?</div>
@@ -562,7 +601,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
 <!-- OFFER -->
 <section class="sec offer">
   <div class="wrap">
-    <div class="offer-card rv clip">
+    <div class="offer-card rv clip"><img class="offer-bg" src="img/photos/hood-sunset.webp" alt="" loading="lazy" decoding="async">
       <div>
         <div class="kicker">Launch offer</div>
         <h2 class="display" style="margin-top:14px">New in town.<br><em>20% off.</em></h2>
@@ -593,6 +632,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
 
 <!-- QUOTE -->
 <section class="sec quote" id="quote">
+  <img class="quote-bg" src="img/photos/hood-lake.webp" alt="" loading="lazy" decoding="async">
   <div class="wrap q-wrap">
     <div class="q-side">
       <div class="kicker rv">Free quote</div>
@@ -601,6 +641,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
       <a class="big-phone rv d3" href="tel:+19712017699">971-201-7699</a>
       <div class="socials rv d4" style="margin-top:22px"><a class="soc" data-soc="fb" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Facebook" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg><span>Facebook</span></a><a class="soc" data-soc="ig" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a></div>
     </div>
+    <div class="form-wrap"><div class="dog-sticker" id="dog" aria-hidden="true"><img src="img/photos/moku-dog.webp" alt=""><span class="bubble">Text me a pic of<br>your junk! 🐾</span></div>
     <form class="form rv d2 clip" id="qform" novalidate>
       <div class="fbody">
       <h3>Quick quote</h3>
@@ -637,7 +678,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
         <p>Your quote request is in. We'll reach out shortly at the number you gave us.<br>Want it even faster? Text us a photo of the pile.</p>
         <a class="btn" id="qsms2" href="sms:+19712017699" style="width:auto;display:inline-flex">📸 Text a photo</a>
       </div>
-    </form>
+    </form></div>
   </div>
 </section>
 
@@ -662,7 +703,7 @@ button.city.on{background:var(--lime);color:#000;border-color:var(--lime)}
     <div><span class="logo" style="margin-bottom:14px"><img class="logo-img" src="img/logo-sm.png" alt="Moku Junk Removal logo"><span>Moku<small>Junk Removal</small></span></span>Local junk removal for the South Metro.</div>
     <div><b>Call or text</b><a href="tel:+19712017699" style="color:var(--lime);font-weight:800;font-size:1.2rem">971-201-7699</a></div>
     <div><b>Serving</b>Tigard · Tualatin · Sherwood · Lake Oswego<br>West Linn · Wilsonville · Oregon City · Happy Valley</div>
-    <div><b>Follow us</b><div class="socials"><a class="soc" data-soc="fb" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Facebook" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg><span>Facebook</span></a><a class="soc" data-soc="ig" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a></div><div style="margin-top:12px">© <span id="yr"></span> Moku Junk Removal</div></div>
+    <div><b>Follow us</b><div class="socials"><a class="soc" data-soc="fb" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Facebook" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg><span>Facebook</span></a><a class="soc" data-soc="ig" target="_blank" rel="noopener" aria-label="Moku Junk Removal on Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a></div><div style="margin-top:12px">© <span id="yr"></span> Moku Junk Removal</div><div style="margin-top:6px;font-size:.75rem;opacity:.6">Photos: Unsplash</div></div>
   </div>
 </footer>
 
@@ -744,6 +785,20 @@ if(window.Lenis&&!PHONE_UI()&&!matchMedia('(prefers-reduced-motion:reduce)').mat
   lenis.on('scroll',()=>{onScroll();typeof fx==='function'&&fx()});
   (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
   document.getElementById('lmap').setAttribute('data-lenis-prevent','');
+}
+
+// ===== life: dog sticker, card tilt, magnetic buttons =====
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){document.getElementById('dog').classList.add('in');o.disconnect()}},{threshold:.3}).observe(document.getElementById('qform'));
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{if(!c.classList.contains('in'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transition='transform .15s ease-out';c.style.transform=`perspective(900px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-6px)`});
+    c.addEventListener('mouseleave',()=>{c.style.transition='transform .6s var(--ease)';c.style.transform=''});
+  });
+  document.querySelectorAll('.btn-lime,.btn-ghost,.soc').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+    b.addEventListener('mouseleave',()=>{b.style.transform=''});
+  });
 }
 // ===== phone number everywhere =====
 const TEL='+1'+PHONE, PRETTY=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
@@ -848,7 +903,7 @@ const prog=document.getElementById('prog'),steps=document.querySelector('.steps'
 function fx(){const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${scrollY/max})`;
   const r=steps.getBoundingClientRect();const k=Math.min(1,Math.max(0,1-r.top/innerHeight));
   steps.style.transform=`scale(${.9+.1*k})`;
-  const hp=Math.min(1,scrollY/innerHeight);document.getElementById('mtn').style.transform=`translateY(${hp*60}px)`;document.getElementById('mtn').style.setProperty('--mf',`${hp*50}px`);steps.style.borderRadius=`${46+60*(1-k)}px ${46+60*(1-k)}px 0 0`}
+  const hp=Math.min(1,scrollY/innerHeight);document.getElementById('mtn').style.transform=`translateY(${hp*90}px)`;document.getElementById('mtn').style.setProperty('--mf',`${hp*50}px`);steps.style.borderRadius=`${46+60*(1-k)}px ${46+60*(1-k)}px 0 0`}
 addEventListener('scroll',fx,{passive:true});fx();
 </script>
 </body>
