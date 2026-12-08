@@ -49,6 +49,10 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
 /* NAV */
+.promo{position:fixed;top:0;left:0;right:0;z-index:55;background:var(--lime,#5cff2e);color:#051a0c;text-align:center;font-weight:800;font-size:.92rem;padding:8px 12px;line-height:1.25}
+.promo a{text-decoration:underline}
+body.has-promo .nav{top:36px}
+@media(max-width:600px){.promo{font-size:.74rem;padding:8px 6px;white-space:normal}.promo a{display:none}body.has-promo .nav{top:33px}}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,padding .3s;padding:22px 0}
 .nav.solid{background:rgba(7,20,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -614,6 +618,8 @@ details.more[open] summary{color:#56695c}
 </style>
 </head>
 <body>
+<div class="promo" id="promo">🔥 $50 off · first 5 customers · book by Dec 13 <a href="sms:+15037240897">Text a photo</a></div>
+<script>(function(){var p=document.getElementById('promo');if(new Date()>new Date('2026-12-14T00:00:00-08:00')){p.remove()}else{document.body.classList.add('has-promo')}})()</script>
 <div class="intro" id="intro" aria-hidden="true"><img class="emb" src="img/logo.png?v=3" alt=""><div class="bar"><i></i></div></div>
 <div class="wipe" id="wipe" aria-hidden="true"><img src="img/logo.png?v=3" alt=""></div>
 <div class="progress" id="prog"></div>
