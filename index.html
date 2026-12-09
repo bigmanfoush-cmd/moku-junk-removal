@@ -616,6 +616,7 @@ details.more[open] summary{color:#56695c}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);z-index:70;width:100%;transform:scaleX(0);transform-origin:0 0;box-shadow:0 0 12px var(--lime)}
 @media (prefers-reduced-motion:reduce){.w>span{transform:none}.clip{clip-path:none;opacity:1}.intro{display:none}}
 </style>
+<script data-goatcounter="https://mokujunk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="promo" id="promo">🔥 $50 off · first 5 customers · book by Dec 13 <a href="sms:+15037240897">Text a photo</a></div>
@@ -983,6 +984,11 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
  g.addEventListener('scroll',upd,{passive:true});upd();})();
 // ===== phone number everywhere =====
 const TEL='+1'+PHONE, PRETTY=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+// visit tracking (GoatCounter): count taps on call/text/social + quotes
+function track(path,title){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('tel:'))track('tap-call','Tapped Call');else if(h.startsWith('sms:'))track('tap-text','Tapped Text');
+  else if(h.includes('facebook.com'))track('tap-facebook','Opened Facebook');else if(h.includes('instagram.com'))track('tap-instagram','Opened Instagram');},true);
 document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href='tel:'+TEL);
 document.querySelectorAll('a[href^="sms:"]').forEach(a=>a.href=a.getAttribute('href').replace(/sms:\+?\d+/,'sms:'+TEL));
 // ===== real service-area map =====
@@ -1051,7 +1057,7 @@ qf.addEventListener('submit',async e=>{
     const r=await fetch('https://formsubmit.co/ajax/'+QUOTE_EMAIL,{method:'POST',headers:{Accept:'application/json'},body:fd});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||'send failed');
-    qf.classList.add('sent');
+    qf.classList.add('sent');track('quote-sent','Quote form sent');
   }catch(err){
     const txt=quoteText();try{await navigator.clipboard.writeText(txt)}catch(_){}
     qerr.innerHTML=`Couldn't send just now. Your request is copied, opening email instead… or <a href="${smsHref()}" style="text-decoration:underline">text it to us</a>.`;qerr.style.display='block';
