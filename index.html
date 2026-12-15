@@ -17,9 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,900;1,112,900;1,125,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="img/logo-sm.png?v=3"><link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f14'/%3E%3Ctext x='32' y='46' font-family='Arial Black' font-size='38' text-anchor='middle' fill='%234fe02a'%3EM%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Moku Junk Removal","telephone":"+1-503-724-0897","areaServed":["Tigard OR","Tualatin OR","Sherwood OR","Lake Oswego OR","West Linn OR","Wilsonville OR","Oregon City OR","Happy Valley OR"],"description":"Local junk removal and hauling. Text a photo for a free quote."}
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Moku Junk Removal", "alternateName": "Moku Junk", "url": "https://mokujunk.com/"}</script>
+<script type="application/ld+json" id="ldbiz">
+{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Moku Junk Removal", "telephone": "+1-503-724-0897", "areaServed": ["Tigard OR", "Tualatin OR", "Sherwood OR", "Lake Oswego OR", "West Linn OR", "Wilsonville OR", "Oregon City OR", "Happy Valley OR"], "description": "Local junk removal and hauling. Text a photo for a free quote.", "url": "https://mokujunk.com/", "logo": "https://mokujunk.com/img/favicon-512.png", "image": "https://mokujunk.com/img/og.jpg"}
 </script>
 <style>
 :root{
@@ -616,6 +617,20 @@ details.more[open] summary{color:#56695c}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);z-index:70;width:100%;transform:scaleX(0);transform-origin:0 0;box-shadow:0 0 12px var(--lime)}
 @media (prefers-reduced-motion:reduce){.w>span{transform:none}.clip{clip-path:none;opacity:1}.intro{display:none}}
 
+
+.rv-open{display:block;margin:14px 0 0 6px;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(154,168,156,.4);cursor:pointer;transition:color .2s}
+.rv-open:hover{color:var(--lime)}
+.rvd{margin:auto;border:0;border-radius:22px;padding:0;width:min(420px,92vw);background:var(--paper);color:var(--ink)}
+.rvd::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+.rvd form{display:grid;gap:12px;padding:28px;position:relative}
+.rvd h3{margin:0;font-family:var(--disp);font-style:italic;font-weight:900;text-transform:uppercase;font-size:1.4rem}
+.rvx{position:absolute;right:14px;top:10px;background:none;border:0;font-size:1.7rem;cursor:pointer;color:#555}
+.rvstars{display:flex;gap:4px}
+.rvstars button{background:none;border:0;padding:0 2px;font-size:2rem;line-height:1;color:#cfd3cc;cursor:pointer;transition:color .15s,transform .15s}
+.rvstars button.on{color:#f5b400}.rvstars button:hover{transform:scale(1.12)}
+.rvd textarea,.rvd input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid #cfd3cc;background:#fff;color:#000;resize:vertical}
+.rvd .btn{justify-content:center}
+.rvmsg{margin:0;font-size:.9rem;font-weight:700;min-height:1em}
 /* first job: review + before/after */
 .jobs-grid>div{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
 .ba-vid{justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;border:2px solid rgba(79,224,42,.35);box-shadow:0 40px 90px -30px rgba(79,224,42,.35)}
@@ -787,17 +802,33 @@ details.more[open] summary{color:#56695c}
     <div class="sec-head"><div><div class="kicker rv">Real jobs</div><h2 class="display rv d1">Our first job. <em>Five stars.</em></h2></div></div>
     <div class="jobs-grid">
       <div class="rv d1">
-        <div class="review">
+        <div><div class="review">
           <span class="first">First review</span>
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>“They came out on such short notice and did the job quick and clean. They even did a courtesy sweep of the garage!”</blockquote>
           <div class="who">Verified customer · Garage cleanout</div>
         </div>
+        <button type="button" class="rv-open" id="rvOpen">Worked with us? Leave a review</button></div>
         <div class="ba-vid"><video src="img/jobs/before-after.mp4" poster="img/jobs/before-after-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Before and after of the garage cleanout"></video></div>
       </div>
     </div>
   </div>
 </section>
+
+<dialog class="rvd" id="rvd" aria-labelledby="rvdh">
+  <form id="rvform" method="dialog">
+    <button type="button" class="rvx" id="rvx" aria-label="Close">×</button>
+    <h3 id="rvdh">How did we do?</h3>
+    <div class="rvstars" id="rvstars" role="radiogroup" aria-label="Rating">
+      <button type="button" data-n="1" aria-label="1 star">★</button><button type="button" data-n="2" aria-label="2 stars">★</button><button type="button" data-n="3" aria-label="3 stars">★</button><button type="button" data-n="4" aria-label="4 stars">★</button><button type="button" data-n="5" aria-label="5 stars">★</button>
+    </div>
+    <textarea id="rvtxt" rows="4" placeholder="Tell us about your haul…" required></textarea>
+    <input id="rvname" placeholder="First name (optional)" autocomplete="given-name">
+    <input id="rvhoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button type="submit" class="btn btn-lime" id="rvsend">Send review</button>
+    <p class="rvmsg" id="rvmsg"></p>
+  </form>
+</dialog>
 
 <!-- OFFER -->
 <section class="sec offer">
@@ -989,7 +1020,7 @@ document.querySelectorAll('.rv,#chat').forEach(el=>io.observe(el));
 // socials: show buttons only when links are set
 document.querySelectorAll('.soc').forEach(a=>{const u=a.dataset.soc==='fb'?FACEBOOK:INSTAGRAM;if(u){a.href=u;a.hidden=false}});
 document.querySelectorAll('.socials').forEach(d=>{if(!FACEBOOK&&!INSTAGRAM){const b=d.previousElementSibling;d.hidden=true;if(b&&b.tagName==='B'&&b.textContent==='Follow us')b.hidden=true}});
-if(FACEBOOK||INSTAGRAM){const ld=document.querySelector('script[type="application/ld+json"]');try{const j=JSON.parse(ld.textContent);j.sameAs=[FACEBOOK,INSTAGRAM].filter(Boolean);ld.textContent=JSON.stringify(j)}catch(_){}}
+if(FACEBOOK||INSTAGRAM){const ld=document.getElementById('ldbiz');try{const j=JSON.parse(ld.textContent);j.sameAs=[FACEBOOK,INSTAGRAM].filter(Boolean);ld.textContent=JSON.stringify(j)}catch(_){}}
 // ===== smooth scrolling (computers only; phones keep native scroll) =====
 let lenis=null;
 if(window.Lenis&&!PHONE_UI()&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(pointer:fine)').matches){
@@ -1020,6 +1051,22 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
  g.addEventListener('scroll',upd,{passive:true});upd();})();
 // ===== phone number everywhere =====
 const TEL='+1'+PHONE, PRETTY=PHONE.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+// subtle "leave a review" -> business email (FormSubmit)
+(()=>{const d=document.getElementById('rvd'),f=document.getElementById('rvform'),m=document.getElementById('rvmsg'),sb=document.getElementById('rvsend');let stars=5;
+const paint=()=>document.querySelectorAll('#rvstars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=stars));paint();
+document.getElementById('rvstars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stars=+b.dataset.n;paint()}});
+document.getElementById('rvOpen').addEventListener('click',()=>{d.showModal();track('review-open','Opened review form')});
+document.getElementById('rvx').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+f.addEventListener('submit',async e=>{e.preventDefault();if(document.getElementById('rvhoney').value)return;
+  const txt=document.getElementById('rvtxt').value.trim(),nm=document.getElementById('rvname').value.trim();if(!txt)return;
+  sb.disabled=true;sb.textContent='Sending…';m.textContent='';
+  const fd=new FormData();fd.append('_subject',`New ${stars}-star review${nm?' from '+nm:''}`);fd.append('_template','box');fd.append('_captcha','false');
+  fd.append('Rating','★'.repeat(stars)+` (${stars}/5)`);fd.append('Name',nm||'(not given)');fd.append('Review',txt);
+  try{const r=await fetch('https://formsubmit.co/ajax/'+QUOTE_EMAIL,{method:'POST',headers:{Accept:'application/json'},body:fd});const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw 0;
+    f.innerHTML='<h3>Thank you! 🙌</h3><p style="margin:0">We really appreciate it. Reviews help a small local business like ours more than anything.</p>';track('review-sent','Review sent');setTimeout(()=>d.close(),3200);
+  }catch(_){m.textContent='Couldn\'t send just now. Please try again in a minute.';sb.disabled=false;sb.textContent='Send review'}});})();
 // visit tracking (GoatCounter): count taps on call/text/social + quotes
 function track(path,title){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(_){}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
