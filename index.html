@@ -643,6 +643,7 @@ details.more[open] summary{color:#56695c}
 .review{background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(24px,3.4vw,40px);position:relative}
 .review .stars{color:#f5b400;font-size:1.6rem;letter-spacing:.12em}
 .review blockquote{margin:14px 0 18px;font-family:var(--disp);font-style:italic;font-weight:900;font-stretch:110%;text-transform:none;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.2}
+.review+.review{margin-top:22px}
 .review .who{font-weight:800;font-size:.92rem;color:#3a443b}
 .review .first{position:absolute;top:-14px;right:20px;background:var(--lime);color:#000;font-weight:900;font-style:italic;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.5em 1em;border-radius:999px;transform:rotate(3deg)}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
@@ -785,7 +786,7 @@ details.more[open] summary{color:#56695c}
 <!-- FIRST JOB -->
 <section class="sec jobs" id="jobs">
   <div class="wrap">
-    <div class="sec-head"><div><div class="kicker rv">Real jobs</div><h2 class="display rv d1">Our first job. <em>Five stars.</em></h2></div></div>
+    <div class="sec-head"><div><div class="kicker rv">Real jobs</div><h2 class="display rv d1">Two jobs. <em>Two 5-stars.</em></h2></div></div>
     <div class="jobs-grid">
       <div class="rv d1">
         <div><div class="review">
@@ -793,6 +794,11 @@ details.more[open] summary{color:#56695c}
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>“They came out on such short notice and did the job quick and clean. They even did a courtesy sweep of the garage!”</blockquote>
           <div class="who">Verified customer · Garage cleanout</div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Loved how quick they were, and they double-checked if we needed anything else gone before they left.”</blockquote>
+          <div class="who">Verified customer · Junk removal</div>
         </div>
         <button type="button" class="rv-open" id="rvOpen">Worked with us? Leave a review</button></div>
         <div class="ba-vid"><video src="img/jobs/before-after.mp4?v=2" poster="img/jobs/before-after-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Before and after of the garage cleanout"></video></div>
